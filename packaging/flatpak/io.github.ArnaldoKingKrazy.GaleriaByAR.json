@@ -39,7 +39,6 @@
         "install -m644 static/index.html static/styles.css static/app.js static/icon.png /app/share/visor_fotos/static/",
         "if [ -f vendor/models/yunet.onnx ] && [ -f vendor/models/sface.onnx ]; then install -d /app/share/visor_fotos/models && install -m644 vendor/models/yunet.onnx vendor/models/sface.onnx vendor/models/README.md /app/share/visor_fotos/models/; fi",
         "if [ -x vendor/ffmpeg/ffmpeg ] && [ -x vendor/ffmpeg/ffprobe ]; then install -d /app/share/visor_fotos/ffmpeg && install -m755 vendor/ffmpeg/ffmpeg vendor/ffmpeg/ffprobe /app/share/visor_fotos/ffmpeg/ && install -m644 vendor/ffmpeg/readme.txt vendor/ffmpeg/GPLv3.txt /app/share/visor_fotos/ffmpeg/; fi",
-        "if [ -d vendor/gstreamer-1.0 ]; then install -d /app/share/visor_fotos/gstreamer-1.0 && install -m755 vendor/gstreamer-1.0/*.so /app/share/visor_fotos/gstreamer-1.0/; fi",
         "install -Dm644 packaging/flatpak/io.github.ArnaldoKingKrazy.GaleriaByAR.desktop /app/share/applications/io.github.ArnaldoKingKrazy.GaleriaByAR.desktop",
         "install -Dm644 packaging/flatpak/io.github.ArnaldoKingKrazy.GaleriaByAR.metainfo.xml /app/share/metainfo/io.github.ArnaldoKingKrazy.GaleriaByAR.metainfo.xml",
         "install -Dm644 packaging/flatpak/io.github.ArnaldoKingKrazy.GaleriaByAR.png /app/share/icons/hicolor/256x256/apps/io.github.ArnaldoKingKrazy.GaleriaByAR.png"
