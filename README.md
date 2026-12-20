@@ -2,6 +2,28 @@
 
 Visor de fotos local para Linux (KDE/Wayland incluido), con backend Rust/Axum, frontend HTML/CSS/JavaScript sin paso de compilación y ventana nativa propia (GTK4 + WebKitGTK 6.0). Las fotos se leen en su ubicación original; los álbumes son virtuales y no destructivos.
 
+## Descarga e instalación
+
+Los paquetes de la versión 1.0.0 están en [Releases](https://github.com/ArnaldoKingKrazy/GaleriaByAR/releases/latest):
+
+### AppImage
+
+```bash
+chmod +x visor_fotos-1.0.0-x86_64.AppImage
+./visor_fotos-1.0.0-x86_64.AppImage
+```
+
+Es un ejecutable autónomo: no se instala nada. Necesita GTK4 (4.20+) y WebKitGTK 6.0 en el sistema (ver [Requisitos](#requisitos)).
+
+### Flatpak
+
+```bash
+flatpak install --user GaleriaByAR.flatpak
+flatpak run io.github.ArnaldoKingKrazy.GaleriaByAR
+```
+
+Si falta el runtime `org.gnome.Platform//49`, Flatpak ofrece instalarlo desde Flathub durante la instalación. Para desinstalarlo: `flatpak uninstall --user io.github.ArnaldoKingKrazy.GaleriaByAR`.
+
 ## Capturas
 
 | Biblioteca | Fotos de una carpeta |
