@@ -13,7 +13,8 @@
     "--socket=wayland",
     "--socket=fallback-x11",
     "--device=dri",
-    "--filesystem=host"
+    "--filesystem=host",
+    "--env=WEBKIT_DISABLE_DMABUF_RENDERER=1"
   ],
   "cleanup": [
     "/include",
