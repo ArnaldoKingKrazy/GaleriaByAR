@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.ArnaldoKingKrazy.GaleriaByAR</id>
+  <name>GaleriaByAR</name>
+  <summary>Visor y galería de fotos local-first para Linux</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>
+      Visor de fotos y vídeos para Linux con álbumes virtuales, etiquetas,
+      rostros y editor propio. Lee tus archivos en su sitio original: nunca
+      los mueve ni los copia al organizarlos.
+    </p>
+    <ul>
+      <li>Álbumes virtuales no destructivos y respaldo de la configuración</li>
+      <li>Detección y agrupación de rostros con inferencia local</li>
+      <li>Editor de fotos y vídeo sin marcas de agua</li>
+      <li>Buscador global, línea de tiempo y navegación por teclado</li>
+      <li>Carpetas protegidas con contraseña</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.ArnaldoKingKrazy.GaleriaByAR.desktop</launchable>
+  <url type="homepage">https://github.com/ArnaldoKingKrazy/GaleriaByAR</url>
+  <developer id="io.github.ArnaldoKingKrazy">
+    <name>Arnaldo Ruiz</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-19"/>
+  </releases>
+</component>

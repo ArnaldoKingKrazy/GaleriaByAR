@@ -1,0 +1,29 @@
+#!/bin/sh
+# AppRun de Visor de Fotos: resuelve la raíz del AppDir/AppImage y los estáticos.
+set -eu
+
+HERE="$(CDPATH= cd -- "$(dirname -- "$(readlink -f -- "$0")")" && pwd)"
+APPDIR="${APPDIR:-$HERE}"
+export APPDIR
+export VISOR_FOTOS_STATIC_DIR="$APPDIR/usr/share/visor_fotos/static"
+
+# ffmpeg/ffprobe empaquetados (si el AppImage los incluye): el backend los
+# prefiere frente a los del sistema para editar vídeo sin depender de ellos.
+FFMPEG_BUNDLED="$APPDIR/usr/share/visor_fotos/ffmpeg"
+if [ -d "$FFMPEG_BUNDLED" ]; then
+  export VISOR_FOTOS_FFMPEG_DIR="$FFMPEG_BUNDLED"
+  export PATH="$FFMPEG_BUNDLED:$PATH"
+fi
+
+# Plugins de GStreamer incluidos para reproducir vídeo con WebKitGTK aunque
+# el sistema no tenga instalados gst-plugins-good/gst-plugins-base.
+GST_BUNDLED="$APPDIR/usr/share/visor_fotos/gstreamer-1.0"
+if [ -d "$GST_BUNDLED" ]; then
+  if [ -n "${GST_PLUGIN_PATH:-}" ]; then
+    export GST_PLUGIN_PATH="$GST_BUNDLED:$GST_PLUGIN_PATH"
+  else
+    export GST_PLUGIN_PATH="$GST_BUNDLED"
+  fi
+fi
+
+exec "$APPDIR/usr/bin/visor_fotos" "$@"

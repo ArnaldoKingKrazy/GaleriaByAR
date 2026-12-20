@@ -1,0 +1,38 @@
+[package]
+name = "visor_fotos"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.92"
+description = "Visor de fotos local con álbumes virtuales, miniaturas WebP y respaldo"
+license = "MIT"
+
+[dependencies]
+argon2 = "0.5"
+axum = "0.8"
+blake3 = "1"
+chrono = { version = "0.4", features = ["serde"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+gtk4 = { version = "0.11", features = ["v4_20"] }
+image = { version = "0.25", default-features = false, features = ["bmp", "gif", "jpeg", "png", "tiff", "webp"] }
+kamadak-exif = "0.6"
+libc = "0.2"
+rfd = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "process", "rt-multi-thread", "signal"] }
+tokio-util = { version = "0.7", features = ["io"] }
+tower-http = { version = "0.7", features = ["fs"] }
+tract-onnx = { version = "0.23", default-features = false }
+trash = "=5.4.2"
+uuid = { version = "1", features = ["serde", "v4"] }
+walkdir = "2"
+webkit6 = "0.6"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+opt-level = "s"
+strip = true

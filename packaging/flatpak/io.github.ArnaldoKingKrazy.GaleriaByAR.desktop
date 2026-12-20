@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=GaleriaByAR
+Name[es]=GaleriaByAR
+GenericName=Photo Viewer
+GenericName[es]=Visor de fotos
+Comment=Visor de fotos local con álbumes virtuales y respaldo
+Comment[es]=Visor de fotos local con álbumes virtuales y respaldo
+Exec=visor_fotos
+Icon=io.github.ArnaldoKingKrazy.GaleriaByAR
+Terminal=false
+Categories=Graphics;Viewer;
+Keywords=photos;gallery;viewer;fotos;galeria;visor;
+StartupNotify=true
+StartupWMClass=visor_fotos

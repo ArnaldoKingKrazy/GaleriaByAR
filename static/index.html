@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0b0e">
+  <title>Visor de Fotos</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Sprite de iconos SVG (sin dependencias externas) -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-photos" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6M9 14h6"/></symbol>
+    <symbol id="i-album" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 4v16M12 9h5M12 13h5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.8 2.8L16 9"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-backup" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM3 4h18v3H3zM9 11h6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0 4 4m-4-4L8 8M4 20h16"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M10.5 7.5v6M7.5 10.5h6"/></symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M7.5 10.5h6"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-rotate-left" viewBox="0 0 24 24"><path d="M3 3v6h6"/><path d="M3 9a9 9 0 1 0 3-6.7L3 9"/></symbol>
+    <symbol id="i-rotate-right" viewBox="0 0 24 24"><path d="M21 3v6h-6"/><path d="M21 9a9 9 0 1 1-3-6.7L21 9"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+    <symbol id="i-flip-h" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M8 7 3 12l5 5z"/><path d="m16 7 5 5-5 5z"/></symbol>
+    <symbol id="i-flip-v" viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M7 8 12 3l5 5z"/><path d="m7 16 5 5 5-5z"/></symbol>
+    <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v16h16"/><path d="M2 6h16v16"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></symbol>
+    <symbol id="i-image-off" viewBox="0 0 24 24"><path d="M4 4l16 16M20 16V5a2 2 0 0 0-2-2H8M4 7v12a2 2 0 0 0 2 2h11M4 16l4-4M14 14l2-2 4 4"/></symbol>
+    <symbol id="i-folder-open" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v1H5.5a2 2 0 0 0-1.9 1.4L3 19zM5 11h16l-2.2 7.2a1.5 1.5 0 0 1-1.4 1.1H4.2z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+    <symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01M15.5 10h.01M8.5 14.5c.9 1.2 2.1 1.8 3.5 1.8s2.6-.6 3.5-1.8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.5A5.2 5.2 0 0 1 12 6.2a5.2 5.2 0 0 1 9.2 5.3C19 15.6 12 20 12 20z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+    <symbol id="i-view-justified" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="5" height="7" rx="1.5"/><rect x="10" y="13" width="11" height="7" rx="1.5"/></symbol>
+    <symbol id="i-view-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol>
+    <symbol id="i-view-list" viewBox="0 0 24 24"><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/></symbol>
+  </svg>
+
+  <div id="app" class="app">
+    <header class="topbar glass">
+      <button id="menu-btn" class="icon-btn mobile-only" type="button" aria-label="Abrir menú">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+      </button>
+      <button id="brand-btn" class="brand" type="button" title="Ir a Todas las fotos">
+        <span class="brand-mark"><img src="icon.png" alt="" width="30" height="30"></span>
+        <span class="brand-text">Biblioteca</span>
+      </button>
+      <div class="topbar-search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input id="search-input" class="topbar-search-input" type="search" placeholder="Buscar fotos, etiquetas, personas…" aria-label="Buscar" autocomplete="off">
+        <div id="search-results" class="search-results hidden" role="listbox" aria-label="Resultados de búsqueda"></div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <button id="refresh-btn" class="icon-btn" type="button" title="Actualizar vistas y álbumes" aria-label="Actualizar">
+        <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+      </button>
+      <button id="shortcuts-btn" class="icon-btn" type="button" title="Atajos de teclado" aria-label="Atajos de teclado">
+        <svg class="icon" aria-hidden="true"><use href="#i-keyboard"></use></svg>
+      </button>
+      <button id="locks-btn" class="icon-btn" type="button" title="Carpetas protegidas" aria-label="Carpetas protegidas">
+        <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+      </button>
+      <button id="settings-btn" class="icon-btn" type="button" title="Ajustes" aria-label="Ajustes">
+        <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+      </button>
+    </header>
+
+    <aside id="sidebar" class="sidebar glass" aria-label="Navegación">
+      <nav class="sidebar-scroll">
+        <div class="nav-section">
+          <button id="nav-all" class="nav-item" type="button" data-nav="all">
+            <svg class="icon" aria-hidden="true"><use href="#i-photos"></use></svg>
+            <span class="nav-label">Todas las fotos</span>
+            <span class="nav-pin hidden" data-pin="all" title="Vista predeterminada">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
+            </span>
+          </button>
+          <button id="nav-favorites" class="nav-item" type="button" data-nav="favorites">
+            <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg>
+            <span class="nav-label">Favoritos</span>
+          </button>
+          <button id="nav-tags" class="nav-item" type="button" data-nav="tags">
+            <svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg>
+            <span class="nav-label">Etiquetas</span>
+          </button>
+          <button id="nav-faces" class="nav-item" type="button" data-nav="faces">
+            <svg class="icon" aria-hidden="true"><use href="#i-face"></use></svg>
+            <span class="nav-label">Rostros</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section-header">
+          <span>Álbumes</span>
+          <button id="new-album-btn" class="icon-btn icon-btn-sm" type="button" title="Crear álbum" aria-label="Crear álbum">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+          </button>
+        </div>
+        <div id="album-list" class="sidebar-list"></div>
+
+        <div class="sidebar-section-header">
+          <span>Carpetas</span>
+          <button id="add-folder-btn" class="icon-btn icon-btn-sm" type="button" title="Añadir carpeta" aria-label="Añadir carpeta">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+          </button>
+        </div>
+        <div id="folder-list" class="sidebar-list"></div>
+
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <main id="main" class="main">
+      <div class="main-inner">
+        <div class="view-sticky">
+        <section class="view-header">
+          <div class="view-heading">
+            <button id="back-btn" class="back-btn hidden" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+              <span>Álbumes</span>
+            </button>
+            <h1 id="view-title" class="view-title">Todas las fotos</h1>
+            <p id="view-subtitle" class="view-subtitle"></p>
+          </div>
+          <div class="view-actions">
+            <div id="view-mode-switch" class="view-mode-switch" role="group" aria-label="Tipo de vista">
+              <button class="view-mode-btn" type="button" data-view-mode="justified" title="Cuadrícula justificada" aria-label="Cuadrícula justificada" aria-pressed="true">
+                <svg class="icon" aria-hidden="true"><use href="#i-view-justified"></use></svg>
+              </button>
+              <button class="view-mode-btn" type="button" data-view-mode="grid" title="Cuadrícula uniforme" aria-label="Cuadrícula uniforme" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-view-grid"></use></svg>
+              </button>
+              <button class="view-mode-btn" type="button" data-view-mode="list" title="Lista" aria-label="Lista" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-view-list"></use></svg>
+              </button>
+            </div>
+            <span id="pinned-badge" class="badge pinned-badge hidden">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
+              Vista fijada
+            </span>
+            <button id="pin-view-btn" class="btn btn-glass" type="button" title="Usar esta vista al abrir la aplicación">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
+              <span>Fijar vista</span>
+            </button>
+            <button id="rename-album-btn" class="icon-btn hidden" type="button" title="Renombrar álbum" aria-label="Renombrar álbum">
+              <svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>
+            </button>
+            <button id="delete-album-btn" class="icon-btn icon-btn-danger hidden" type="button" title="Eliminar álbum" aria-label="Eliminar álbum">
+              <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+            </button>
+            <button id="cover-btn" class="btn btn-glass hidden" type="button" title="Elegir la portada del álbum">
+              <svg class="icon" aria-hidden="true"><use href="#i-album"></use></svg>
+              <span>Portada</span>
+            </button>
+            <button id="clear-cover-btn" class="btn btn-glass hidden" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-album"></use></svg>
+              <span>Quitar portada</span>
+            </button>
+            <button id="face-cover-btn" class="btn btn-glass hidden" type="button" title="Elegir la cara que representa a la persona">
+              <svg class="icon" aria-hidden="true"><use href="#i-face"></use></svg>
+              <span>Cambiar foto</span>
+            </button>
+            <button id="add-photos-btn" class="btn btn-primary hidden" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+              <span>Añadir fotos</span>
+            </button>
+            <button id="select-mode-btn" class="btn btn-glass" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
+              <span>Seleccionar</span>
+            </button>
+            <div id="tag-create-bar" class="tag-create-bar hidden">
+              <input id="tag-create-input" class="input tag-create-input" type="text" maxlength="40" placeholder="Nueva etiqueta" aria-label="Nueva etiqueta">
+              <button id="tag-create-btn" class="btn btn-primary" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                <span>Crear</span>
+              </button>
+            </div>
+            <div id="faces-detect-bar" class="tag-create-bar hidden">
+              <span id="faces-detect-status" class="faces-detect-status">Analizando rostros…</span>
+              <button id="faces-detect-cancel" class="btn btn-glass" type="button">Cancelar</button>
+            </div>
+            <div id="album-create-bar" class="tag-create-bar hidden">
+              <input id="album-create-input" class="input tag-create-input" type="text" maxlength="80" placeholder="Nuevo álbum" aria-label="Nuevo álbum">
+              <button id="album-create-btn" class="btn btn-primary" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                <span>Crear</span>
+              </button>
+            </div>
+          </div>
+        </section>
+        <div id="explorer-bar" class="explorer-bar hidden"></div>
+        </div>
+
+        <div id="selection-bar" class="selection-bar glass hidden" role="toolbar" aria-label="Acciones de selección">
+          <button id="selection-clear" class="icon-btn" type="button" title="Cancelar selección" aria-label="Cancelar selección">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+          <span id="selection-count" class="selection-count">0 seleccionadas</span>
+          <div class="spacer"></div>
+          <button id="selection-send-person" class="btn btn-glass hidden" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-face"></use></svg>
+            <span>Enviar a persona</span>
+          </button>
+          <button id="selection-tag" class="btn btn-glass" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg>
+            <span>Etiquetar</span>
+          </button>
+          <button id="selection-stars" class="btn btn-glass" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+            <span>Estrellas</span>
+          </button>
+          <button id="selection-rotate-left" class="icon-btn" type="button" title="Girar a la izquierda" aria-label="Girar a la izquierda">
+            <svg class="icon" aria-hidden="true"><use href="#i-rotate-left"></use></svg>
+          </button>
+          <button id="selection-rotate-right" class="icon-btn" type="button" title="Girar a la derecha" aria-label="Girar a la derecha">
+            <svg class="icon" aria-hidden="true"><use href="#i-rotate-right"></use></svg>
+          </button>
+          <button id="selection-add-album" class="btn btn-glass" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-album"></use></svg>
+            <span>Añadir a álbum</span>
+          </button>
+          <button id="selection-remove-album" class="btn btn-glass hidden" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+            <span>Quitar del álbum</span>
+          </button>
+          <button id="selection-trash" class="btn btn-danger" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+            <span>Mover a papelera</span>
+          </button>
+        </div>
+
+        <div id="banner-area" class="banner-area"></div>
+
+        <div id="content" class="content">
+          <div id="loading-state" class="loading-state hidden" aria-hidden="true">
+            <div class="spinner"></div>
+            <span>Cargando fotos…</span>
+          </div>
+          <div id="empty-state" class="empty-state hidden"></div>
+          <div id="gallery" class="gallery"></div>
+          <div id="timeline-scrubber" class="timeline-scrubber hidden" aria-hidden="true"></div>
+          <section id="missing-section" class="missing-section hidden" aria-labelledby="missing-heading">
+            <div class="missing-header">
+              <h2 id="missing-heading">Rutas faltantes</h2>
+              <p>Estas fotos siguen referenciadas en el álbum, pero su carpeta o archivo ya no existe en la ruta exacta. No se ha borrado ninguna referencia automáticamente.</p>
+            </div>
+            <div id="missing-list" class="missing-list"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Visor de fotos" tabindex="-1">
+    <div id="lb-stage" class="lb-stage">
+      <img id="lb-image" class="lb-image" alt="" draggable="false">
+      <div id="lb-faces" class="lb-faces hidden" aria-hidden="true"></div>
+      <video id="lb-video" class="lb-video" controls playsinline preload="metadata" hidden></video>
+      <div id="lb-video-loading" class="lb-video-loading hidden" aria-live="polite">
+        <div id="lb-video-spinner" class="spinner"></div>
+        <span id="lb-video-loading-text">Cargando vídeo…</span>
+        <button id="lb-video-prepare" class="btn btn-primary hidden" type="button">Preparar para ver</button>
+      </div>
+      <div id="lb-error" class="lb-error hidden">
+        <svg class="icon" aria-hidden="true"><use href="#i-image-off"></use></svg>
+        <p id="lb-error-text">No se pudo cargar la foto.</p>
+      </div>
+    </div>
+
+    <div id="lb-top" class="lb-chrome lb-top">
+      <div class="lb-top-left">
+        <button id="lb-close" class="icon-btn lb-btn" type="button" title="Cerrar (Esc)" aria-label="Cerrar visor">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+        <div class="lb-caption">
+          <div id="lb-filename" class="lb-filename"></div>
+          <div id="lb-counter" class="lb-counter"></div>
+        </div>
+      </div>
+      <div class="lb-actions">
+        <button id="lb-zoom-out" class="icon-btn lb-btn" type="button" title="Alejar" aria-label="Alejar">
+          <svg class="icon" aria-hidden="true"><use href="#i-zoom-out"></use></svg>
+        </button>
+        <button id="lb-zoom-level" class="lb-zoom-level" type="button" title="Restablecer zoom">100%</button>
+        <button id="lb-zoom-in" class="icon-btn lb-btn" type="button" title="Acercar" aria-label="Acercar">
+          <svg class="icon" aria-hidden="true"><use href="#i-zoom-in"></use></svg>
+        </button>
+        <button id="lb-fit" class="icon-btn lb-btn" type="button" title="Ajustar a pantalla" aria-label="Ajustar a pantalla">
+          <svg class="icon" aria-hidden="true"><use href="#i-fit"></use></svg>
+        </button>
+        <span class="lb-divider" aria-hidden="true"></span>
+        <button id="lb-edit-btn" class="icon-btn lb-btn" type="button" title="Editar (E)" aria-label="Editar">
+          <svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>
+        </button>
+        <button id="lb-cover-btn" class="icon-btn lb-btn hidden" type="button" title="Usar como portada del álbum" aria-label="Usar como portada del álbum">
+          <svg class="icon" aria-hidden="true"><use href="#i-album"></use></svg>
+        </button>
+        <button id="lb-favorite" class="icon-btn lb-btn" type="button" title="Marcar como favorita" aria-label="Favorita" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg>
+        </button>
+        <button id="lb-slideshow" class="icon-btn lb-btn" type="button" title="Presentación automática (P)" aria-label="Presentación automática" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
+        </button>
+        <button id="lb-rotate-left" class="icon-btn lb-btn" type="button" title="Rotar a la izquierda (se guarda en la foto)" aria-label="Rotar a la izquierda">
+          <svg class="icon" aria-hidden="true"><use href="#i-rotate-left"></use></svg>
+        </button>
+        <button id="lb-rotate-right" class="icon-btn lb-btn" type="button" title="Rotar a la derecha (se guarda en la foto)" aria-label="Rotar a la derecha">
+          <svg class="icon" aria-hidden="true"><use href="#i-rotate-right"></use></svg>
+        </button>
+        <span class="lb-divider" aria-hidden="true"></span>
+        <button id="lb-info-btn" class="icon-btn lb-btn" type="button" title="Información (I)" aria-label="Información">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        </button>
+        <button id="lb-fullscreen-btn" class="icon-btn lb-btn" type="button" title="Pantalla completa (F)" aria-label="Pantalla completa">
+          <svg class="icon" aria-hidden="true"><use href="#i-fullscreen"></use></svg>
+        </button>
+        <button id="lb-trash-btn" class="icon-btn lb-btn lb-btn-danger" type="button" title="Mover a la papelera (Supr)" aria-label="Mover a la papelera">
+          <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <button id="lb-prev" class="lb-nav lb-prev" type="button" title="Anterior (←)" aria-label="Foto anterior">
+      <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+    </button>
+    <button id="lb-next" class="lb-nav lb-next" type="button" title="Siguiente (→)" aria-label="Foto siguiente">
+      <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+    </button>
+
+    <aside id="lb-info" class="lb-info glass hidden" aria-label="Información de la foto">
+      <div class="lb-info-header">
+        <h2>Información</h2>
+        <button id="lb-info-close" class="icon-btn" type="button" aria-label="Cerrar información">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <dl id="lb-info-list" class="lb-info-list"></dl>
+    </aside>
+
+    <div id="lb-bottom" class="lb-chrome lb-bottom">
+      <div class="lb-marks-bar">
+        <div id="lb-stars" class="mark-stars" role="group" aria-label="Estrellas de la foto"></div>
+        <button id="lb-tags-btn" class="lb-tags-btn" type="button" title="Etiquetas (I)">Etiquetas</button>
+        <button id="lb-faces-btn" class="lb-tags-btn" type="button" title="Mostrar u ocultar las cajas de rostros" aria-pressed="true">Rostros</button>
+      </div>
+      <span>Rueda o doble clic: zoom · Arrastra para mover · ← → navegar · E editar · ⟲ ⟳ rotar y guardar · I información · F pantalla completa · Supr papelera · Espacio reproduce/pausa (vídeos)</span>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>
