@@ -45,7 +45,7 @@ pub fn has_display() -> bool {
 /// Devuelve el tamaño final para recordarlo en la próxima ejecución.
 pub fn run(url: &str, geometry: Option<WindowGeometry>) -> Result<Option<WindowGeometry>, String> {
     let app = Application::builder()
-        .application_id(&app_id())
+        .application_id(app_id())
         .flags(gio::ApplicationFlags::NON_UNIQUE)
         .build();
 

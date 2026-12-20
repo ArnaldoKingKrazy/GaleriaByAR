@@ -83,6 +83,9 @@ impl AppState {
         mut startup_warnings: Vec<String>,
     ) -> Self {
         let thumbs = ThumbService::new(paths.thumbs_dir());
+        let thumb_workers = std::thread::available_parallelism()
+            .map(|cores| cores.get().saturating_sub(1).clamp(2, 4))
+            .unwrap_or(2);
         let metadata_index = paths.metadata_index_file();
         let index_ttl_days = config.preferences.index_ttl_days;
         let scanner = Scanner::with_index_ttl(metadata_index, index_ttl_days);
@@ -122,9 +125,10 @@ impl AppState {
             models_dir,
             face_cancel: Arc::new(AtomicBool::new(false)),
             face_running: Arc::new(AtomicBool::new(false)),
-            // Como máximo dos miniaturas se generan a la vez para que una
-            // carpeta anterior no sature CPU/disco mientras se abre otra.
-            thumb_slots: Arc::new(Semaphore::new(2)),
+            // Se generan varias miniaturas a la vez (según los núcleos, entre
+            // 2 y 4) para que la primera carga no se sienta lenta; el trabajo
+            // pesado corre fuera del hilo del runtime.
+            thumb_slots: Arc::new(Semaphore::new(thumb_workers)),
             view_tokens: Arc::new(StdMutex::new(HashMap::new())),
             dialog_lock: Arc::new(Mutex::new(())),
             file_edit_lock: Arc::new(Mutex::new(())),

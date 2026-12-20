@@ -114,6 +114,9 @@
     faceGroups: [],
     // Cajas de rostros sobre el visor (preferencia persistente, por defecto no).
     showFaceBoxes: false,
+    // Ruta -> caducidad: cambios hechos por la propia app que no deben
+    // recargar la vista cuando el vigilante los detecta.
+    selfChanges: new Map(),
     // Pestaña activa de la vista Rostros: 'named' (predeterminada) o 'unnamed'.
     facesTab: 'named',
     faceDetection: { running: false, controller: null, progress: '' },
@@ -852,6 +855,10 @@
       !(isAlbum && state.currentAlbum && state.currentAlbum.manual_cover)
     );
     const isFacesOverview = state.view.kind === 'faces';
+    $('add-folder-main-btn').classList.toggle(
+      'hidden',
+      !(state.view.kind === 'all' && !state.browsePath)
+    );
     $('view-mode-switch').classList.toggle(
       'hidden',
       isAlbumsOverview || isFoldersOverview || isTagsOverview || isFacesOverview
@@ -1453,6 +1460,15 @@
 
   function handleLibraryChange(paths, overflow) {
     if (!state.autoRefresh || !state.config) return;
+    if (!overflow && paths.length > 0) {
+      const now = Date.now();
+      for (const [path, expiry] of state.selfChanges) {
+        if (expiry < now) state.selfChanges.delete(path);
+      }
+      const foreign = paths.filter((path) => !state.selfChanges.has(path));
+      if (foreign.length === 0) return;
+      paths = foreign;
+    }
     if (!overflow && paths.length > 0 && !changesAffectCurrentView(paths)) return;
     scheduleWatchRefresh();
   }
@@ -3071,7 +3087,7 @@
           if (!state.thumbsPaused) loadCardThumb(img);
         }
       },
-      { root: mainEl, rootMargin: '140px 0px', threshold: 0.01 }
+      { root: mainEl, rootMargin: '600px 0px', threshold: 0.01 }
     );
     observePendingThumbs();
   }
@@ -6536,7 +6552,14 @@
   // aplicaciones la muestren igual. La imagen se recarga con la nueva versión.
   // Gira la foto y guarda la orientación en su EXIF. Se usa igual desde el
   // visor y desde los botones de las esquinas de cada tarjeta.
+  // Marca un archivo como cambiado por la propia app: el vigilante enviará su
+  // evento, pero la vista ya está actualizada y no debe recargarse entera.
+  function rememberSelfChange(path) {
+    state.selfChanges.set(path, Date.now() + 6000);
+  }
+
   async function rotatePhoto(photo, clockwise) {
+    rememberSelfChange(photo.path);
     const response = await api('/api/photo/orientation', {
       method: 'POST',
       body: { path: photo.path, direction: clockwise ? 'cw' : 'ccw' },
@@ -6664,6 +6687,7 @@
 
   function applyEditedMetadata(photo, data, relayout) {
     if (!photo || !data) return;
+    rememberSelfChange(photo.path);
     if (typeof data.modified_ms === 'number') photo.modified_ms = data.modified_ms;
     if (data.width && data.height) {
       photo.width = data.width;
@@ -8642,6 +8666,7 @@
     }
   });
   $('refresh-btn').addEventListener('click', refreshAll);
+  $('add-folder-main-btn').addEventListener('click', () => openAddFolderModal());
   $('back-btn').addEventListener('click', () => navigate({ kind: 'albums' }));
   $('shortcuts-btn').addEventListener('click', () => openShortcutsModal());
   $('settings-btn').addEventListener('click', () => {
